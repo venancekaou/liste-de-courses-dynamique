@@ -1,0 +1,97 @@
+<!-- 
+ @Auteur : Venance Kaou
+ @Projet : Liste de cours dynamique
+ @Date : Mai 2026
+  -->
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ma Liste de Courses - Venance Kaou</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <!-- En-tête -->
+      <header class="header">
+        <div class="header__icon">🛒</div>
+        <div class="header__text">
+          <h1 class="header__title">Ma Liste de Courses</h1>
+          <p class="header__subtitle">
+            <span id="item-count">0</span> article(s) ·
+            <span id="checked-count">0</span> coché(s)
+          </p>
+        </div>
+      </header>
+
+      <!-- Formulaire d'ajout -->
+      <section class="add-section">
+        <div class="add-form">
+          <div class="input-group">
+            <input
+              type="text"
+              id="item-input"
+              class="input-text"
+              placeholder="Ex : Tomates, Pain, Lait..."
+              maxlength="50"
+              autocomplete="off"
+            />
+            <select id="category-select" class="input-select">
+              <option value="🥦 Légumes">🥦 Légumes</option>
+              <option value="🍎 Fruits">🍎 Fruits</option>
+              <option value="🥛 Produits laitiers">🥛 Produits laitiers</option>
+              <option value="🥩 Viande & Poisson">🥩 Viande & Poisson</option>
+              <option value="🥖 Boulangerie">🥖 Boulangerie</option>
+              <option value="🧴 Hygiène">🧴 Hygiène</option>
+              <option value="🧹 Entretien">🧹 Entretien</option>
+              <option value="🍫 Épicerie">🍫 Épicerie</option>
+            </select>
+          </div>
+          <div class="quantity-group">
+            <label for="quantity-input" class="qty-label">Quantité</label>
+            <input
+              type="number"
+              id="quantity-input"
+              class="input-qty"
+              value="1"
+              min="1"
+              max="99"
+            />
+            <button id="add-btn" class="btn btn--add">
+              <span class="btn__icon">+</span>
+              <span>Ajouter</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filtres -->
+      <section class="filters">
+        <button class="filter-btn active" data-filter="all">Tous</button>
+        <button class="filter-btn" data-filter="pending">À acheter</button>
+        <button class="filter-btn" data-filter="done">Achetés</button>
+      </section>
+
+      <!-- Message vide -->
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-state__icon">🛍️</div>
+        <p class="empty-state__text">Ta liste est vide.</p>
+        <p class="empty-state__sub">Ajoute des articles ci-dessus !</p>
+      </div>
+
+      <!-- Liste des articles -->
+      <ul id="shopping-list" class="shopping-list"></ul>
+
+      <!-- Pied de page / Actions globales -->
+      <footer class="footer" id="footer-actions">
+        <button id="clear-done-btn" class="btn btn--secondary">
+          🗑 Supprimer les achetés
+        </button>
+        <button id="clear-all-btn" class="btn btn--danger">Tout effacer</button>
+      </footer>
+    </div>
+  </body>
+</html>
